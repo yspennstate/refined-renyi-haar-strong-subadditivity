@@ -1,0 +1,12 @@
+G''/(4c) < 0                c in [0/2,1/2]  lower 1.7933234  error <= 0.028655555
+G'' < -0.18                 c in [1/8,2/8]  lower 66.532124  error <= 11.462337
+G'' > -0.08                 c in [1/2,2/2]  lower 143.69894  error <= 11.462273
+G' > -0.01                  c in [1/2,2/2]  lower 4.6831473  error <= 0.016819381
+G' < 0.01                   c in [1/2,2/2]  lower 15.03713  error <= 0.016819381
+G'(log 2) > -0.066          c in [1/4,1/4]  lower 4.1585858  error <= 0.1682061
+G'(log 2) < -0.02           c in [1/4,1/4]  lower 5.3132081  error <= 0.016819601
+G'(3 log 2 / 2) < -0.145    c in [1/8,1/8]  lower 13.200979  error <= 0.16822343
+Smallest polynomial margin: 1.7646678861157623
+p = 523601513757/125000000000   half defect in 2.391379991351131e-15 2.391380212379781e-15
+p = 4188812110057/1000000000000   half defect in -1.661165758305001e-14 -1.661165736202136e-14
+All eight polynomial inequalities and both endpoint signs proved.
