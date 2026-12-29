@@ -35,7 +35,7 @@
 \subjclass[2020]{Primary 81P45, 60B20}
 \begin{document}
 \begin{abstract}
-For each marginal of a complex Haar pure state, take the von Neumann entropy after raising the state to a fixed positive power and normalizing. We determine when its strong-subadditivity defect can have a strictly negative limit as the total dimension grows. The threshold is $4.188812110056\ldots$, certified to within $10^{-30}$. The first obstruction has two outer qubits and equally sized middle and purifying systems. The corresponding continuous profile loses concavity earlier, at $2+\sqrt3$. A comparison for the order derivative and a rational polynomial certificate bridge the gap between local curvature and the increments allowed by integer dimensions. For dimensions $(d,m,d,m)$ the limiting gap changes sign at a unique order $P(d)$, strictly increasing in $d$. We give a three-term expansion for $P(d)$ at large $d$. The first violating order over all integer $d\ge2$ tends to $P(2)$ almost surely as $m\to\infty$. The same limit holds for the first violation of the expected gaps.
+For each marginal of a complex Haar pure state on four systems, take the von Neumann entropy after raising the state to a fixed positive power and normalizing. We determine when the strong subadditivity defect of these entropies can have a strictly negative limit as the total dimension grows. For every integer $\ell\ge2$, among outer dimensions at least $\ell$ this happens exactly above the order $P(\ell)$ at which the defect for dimensions $(\ell,m,\ell,m)$ changes sign as $m\to\infty$. The threshold grows like $e\pi^{-1/3}\ell^{2/3}$, and over all dimensions it is $P(2)=4.188812110056\ldots$, certified to within $10^{-30}$. The limiting entropy profile already loses concavity at $2+\sqrt3$; violations start later because integer dimensions force a minimal increment. The statement also holds for individual states. For Haar vectors chosen in every dimension, almost surely all defects with outer dimensions at least $\ell$ and orders up to a fixed $P<P(\ell)$ are positive once the total dimension is large, and the first order at which a defect with second dimension $b$ becomes negative tends to $P(\ell)$ as $b\to\infty$.
 \end{abstract}
 \maketitle
 
@@ -49,65 +49,67 @@ For a density matrix $\rho$ and $p>0$ set
 \]
 All logarithms are natural and $0\log0=0$. The geometric interpretation of refined R\'enyi entropy in holography \cite{Dong} and questions about entropy inequalities for typical states \cite{GH} motivate the following calculation. We study a random pure state in a tensor product of finite-dimensional complex spaces. Our argument has no bulk geometric hypothesis.
 
-An earlier manuscript by the author \cite{Earlier} establishes the limiting defect for dimensions $(d,m,d,m)$ with $m\to\infty$, its large-order limit, and the numerical crossing near $4.189$ for $d=2$. Here we show that no sequence of integer dimensions gives an earlier persistent violation. We also prove uniqueness and strict ordering of the balanced crossings, derive their large-$d$ expansion and locate the first actual crossing for finite samples in the limit as $m$ grows.
+An earlier manuscript by the author \cite{Earlier} establishes the limiting defect for dimensions $(d,m,d,m)$ with $m\to\infty$, its large-order limit, and the numerical crossing near $4.189$ for $d=2$. It leaves open whether unequal or unbalanced dimensions violate the inequality at a lower order. We show that they do not, also when both outer dimensions are required to be large, and we follow the sign down to individual states.
 
 Let the dimensions of $A,B,C,O$ be $a,b,d,e$ and $D=abde$. For a Haar unit vector on $ABCO$, reduce to each indicated subsystem \emph{before} taking its normalized power. Define the defect
 \begin{equation}\label{eq:defect}
  \Delta_p=\st_p(AB)+\st_p(BC)-\st_p(B)-\st_p(ABC).
 \end{equation}
-At $p=1$ strong subadditivity holds for every state \cite{LR}. At other orders the four normalized powers need not be reductions of a common state.
+At $p=1$ strong subadditivity holds for every state \cite{LR}. At other orders the four normalized powers need not be reductions of a common state. When $a=1$ or $d=1$ the defect vanishes identically.
 
-\begin{theorem}\label{thm:all}
-There is a number $\pstar$ satisfying
-\begin{equation}\label{eq:bracket}
-    4.188812110056<\pstar<4.188812110057
-\end{equation}
-with the following properties for each fixed $p>0$.
-\begin{enumerate}
-\item If $p\le\pstar$, for every sequence of integer dimensions with $D\to\infty$ and every $\epsilon>0$,
-$\Prb\{\Delta_p<-\epsilon\}\to0$.
-\item If $p>\pstar$, for $a=d=2$ and $b=e\to\infty$, $\Delta_p$ converges in probability to a strictly negative constant.
-\end{enumerate}
-\end{theorem}
-
-A defect converging to zero can still be negative for infinitely many dimensions. The theorem controls violations of fixed positive size. It concerns a single four-region inequality and leaves other holographic inequalities open.
-
-\subsection*{Notation and proof idea}
-The aspect ratio $c$ is the smaller side dimension divided by the larger one. In a logarithmic coordinate $t$, interchanging the two sides acts by reflection. For $0<c\le1$ and $t\in\R$ put
+\subsection*{The profile}
+The limit of each of the four entropies is expressed by one function. The aspect ratio $c$ of a cut is the smaller side dimension divided by the larger one. In a logarithmic coordinate $t$, interchanging the two sides acts by reflection. For $0<c\le1$ and $t\in\R$ put
 \begin{equation}\label{eq:profile}
  M_p(c)={}_2F_1(1-p,-p;2;c),\qquad
  \mathcal G_p(t)=-|t|+(1-p\partial_p)\log M_p(e^{-2|t|}).
 \end{equation}
-Write $L=\logtwo$ and $H=L/2$. The threshold is the unique positive solution to
-\begin{equation}\label{eq:zero}
- \mathcal G_p(0)=\mathcal G_p(L).
-\end{equation}
-The idea is to test a second difference of the profile. An outer qubit changes the logarithmic coordinate by $L$. The difference can therefore average over a neighborhood where the curvature has already changed sign. Testing \eqref{eq:zero} detects the centered obstruction. To exclude an earlier violation we compare all offsets and all unequal increments.
-
-\begin{theorem}[Scalar form]\label{thm:scalar}
-For $p\le\pstar$, $x\in\R$ and $s,r\ge L$,
-\begin{equation}\label{eq:scalar}
- \mathcal G_p(x+s)+\mathcal G_p(x+r)-\mathcal G_p(x)-\mathcal G_p(x+s+r)\ge0.
-\end{equation}
-Equality holds precisely for $p=\pstar$, $s=r=L$, $x=-L$. If $p>\pstar$, these same increments and offset give a strict violation. In contrast, the profile is concave on $\R$ exactly for $0<p\le\pc=2+\sqrt3$.
-\end{theorem}
-
-
-\subsection*{The balanced thresholds}
-For $(a,b,d,e)=(d,m,d,m)$, denote by $G_d(p)$ the limit of the defect as $m\to\infty$. It is
-$2\{\mathcal G_p(0)-\mathcal G_p(\log d)\}$, which extends the definition to real $d>1$.
+For dimensions $(d,m,d,m)$ the limit of the defect as $m\to\infty$ is
+\[
+ G_d(p)=2\{\mathcal G_p(0)-\mathcal G_p(\log d)\},
+\]
+which extends the definition to real $d>1$. Put $\pc=2+\sqrt3$.
 
 \begin{theorem}\label{thm:shape}
-For each real $d>1$, $G_d$ is strictly decreasing in $p>0$ and has a unique zero $P(d)$. In particular $P(2)=\pstar$. The function $P$ is real analytic, $P'(d)>0$, and $P(1+)=\pc$. More precisely, put $t=\log d$.
+For each real $d>1$, $G_d$ is strictly decreasing in $p>0$ and has a unique zero $P(d)$. The function $P$ is real analytic, $P'(d)>0$, and $P(1+)=\pc$. More precisely, put $t=\log d$.
 \begin{enumerate}
 \item For $0<p\le \pc$ the function $t\mapsto G_{\exp t}(p)$ is strictly increasing on $(0,\infty)$, starting at zero.
 \item For $p>\pc$ the same function decreases to a unique strict minimum, then increases to infinity. It has exactly one zero in $(0,\infty)$.
 \end{enumerate}
 \end{theorem}
 
+\subsection*{The thresholds}
+\begin{theorem}\label{thm:all}
+Fix an integer $\ell\ge2$ and $p>0$, and consider sequences of integer dimensions with $a,d\ge\ell$ and $D\to\infty$.
+\begin{enumerate}
+\item If $p\le P(\ell)$, then $\Prb\{\Delta_p<-\epsilon\}\to0$ for every $\epsilon>0$.
+\item If $p>P(\ell)$, then for $a=d=\ell$ and $b=e\to\infty$ the defect $\Delta_p$ converges in probability to a strictly negative constant.
+\end{enumerate}
+In particular $\pstar=P(2)$ is the threshold over all integer dimensions, and
+\begin{equation}\label{eq:bracket}
+    4.188812110056<\pstar<4.188812110057 .
+\end{equation}
+\end{theorem}
 
-Section~\ref{sec:var} gives an independent proof of order monotonicity. It also compares the variances at any two aspect ratios and gives a strict derivative at the crossing. Theorem~\ref{thm:shape} and \eqref{eq:three} describe $P(d)$ after taking $m\to\infty$.
-Theorem~\ref{thm:allcuts} addresses a different operation. For each $m$ it takes the infimum of the violating orders over integer $d$ in the samples themselves. Its proof uses summability across all $d$ together with control down to arbitrarily small positive orders. This distinction matters because the defect of an individual sample need not be monotone in its order.
+Thus the first violation is always seen by the smallest admissible outer systems, placed symmetrically between two equally large systems. Making the outer systems larger only raises the order that is needed, by \eqref{eq:three} like $e\pi^{-1/3}\ell^{2/3}$. A defect converging to zero can still be negative for infinitely many dimensions; the theorem controls violations of fixed positive size.
+
+\subsection*{The scalar inequality and the idea of its proof}
+\begin{theorem}[Scalar form]\label{thm:scalar}
+Fix a real number $\ell>1$, put $L_\ell=\log\ell$ and let $p>0$. The inequality
+\begin{equation}\label{eq:scalar}
+ \mathcal G_p(x+s)+\mathcal G_p(x+r)-\mathcal G_p(x)-\mathcal G_p(x+s+r)\ge0
+\end{equation}
+holds for all $x\in\R$ and all $r,s\ge L_\ell$ if and only if $p\le P(\ell)$. For $p\le P(\ell)$ equality occurs exactly when $p=P(\ell)$, $r=s=L_\ell$ and $x=-L_\ell$.
+\end{theorem}
+
+The increments $s=\log a$ and $r=\log d$ come from the outer dimensions. For $p\le\pc$ the profile is concave and \eqref{eq:scalar} is immediate. Above $\pc$ it is not concave, so the increments have to be compared with its shape. The profile increases up to a point $a_p>0$ and is strictly decreasing and strictly concave afterwards (Lemma~\ref{lem:shape}). If $p\le P(\ell)$ then $\mathcal G_p(0)\ge\mathcal G_p(L_\ell)$, so every admissible increment reaches past $a_p$, and two elementary consequences of the shape give \eqref{eq:scalar}. For $\ell=2$ the number $\pstar$ is the solution of
+\begin{equation}\label{eq:zero}
+ \mathcal G_p(0)=\mathcal G_p(\logtwo).
+\end{equation}
+
+\subsection*{Individual states}
+Theorem~\ref{thm:all} concerns one sequence of dimensions at a time. Theorem~\ref{thm:sign} chooses one Haar vector in every dimension and controls the sign of all the defects at once: below $P(\ell)$ they are eventually positive, and the first order at which one of them vanishes tends to $P(\ell)$. Its difficulty is that the limit of the defect and its fluctuation can both tend to zero, when one cut is very thin or the order is very small, so the two have to be compared directly. Theorem~\ref{thm:allcuts} gives a sharper statement for the balanced family, with a single simple crossing.
+
+Section~\ref{sec:haar} reduces the four entropies to the profile. Sections~\ref{sec:analytic} to~\ref{sec:transition} study how the profile depends on the order and prove Theorem~\ref{thm:shape}. Section~\ref{sec:floor} proves Theorem~\ref{thm:scalar}. Sections~\ref{sec:growth} and~\ref{sec:cert30} give the growth of $P(d)$ and the bracket for $\pstar$. Sections~\ref{sec:transfer} and~\ref{sec:strong} concern individual states.
 
 \section{The four cuts of a Haar vector}\label{sec:haar}
 The same scalar approximation applies to each of the four cuts, even when the smaller side stays bounded. We first prove the approximation for one cut, then combine the four error probabilities.
@@ -143,13 +145,13 @@ If $c\to0$, each fixed unit-vector quadratic form of $XX^*/n$ is an average of $
 Every sequence of ratios has a convergent subsequence, so the approximation with the actual varying ratio holds along the original sequence. Since $\log m=\tfrac12\log D-\tfrac12|\log c|$, this proves the lemma.
 \end{proof}
 
-\begin{proof}[Deduction of Theorem~\ref{thm:all} from Theorem~\ref{thm:scalar}]
-Take $x=\log(b/\sqrt D)$, $s=\log a$, and $r=\log d$. By Lemma~\ref{lem:cut}, the four terms $\tfrac12\log D$ cancel and the four errors vanish jointly by a union bound. The result is \eqref{eq:scalar} up to $\op$. When either outer dimension is one the defect is identically zero. Otherwise both increments are at least $L$. For $a=d=2$, $b=e$, one has $x=-L$ and $s=r=L$ exactly.
+\begin{proof}[Deduction of Theorem~\ref{thm:all} from Theorems~\ref{thm:shape} and~\ref{thm:scalar}]
+Take $x=\log(b/\sqrt D)$, $s=\log a$, and $r=\log d$. By Lemma~\ref{lem:cut}, the four terms $\tfrac12\log D$ cancel and the four errors vanish jointly by a union bound. The defect is therefore the left side of \eqref{eq:scalar} up to $\op$, and $s,r\ge L_\ell$. This gives the first assertion. For $a=d=\ell$, $b=e$, one has $x=-L_\ell$ and $s=r=L_\ell$ exactly, and the left side of \eqref{eq:scalar} equals $G_\ell(p)$, which is negative for $p>P(\ell)$. Theorem~\ref{thm:shape} gives $P'>0$, so $P(2)$ is the smallest of these thresholds, and the defect vanishes identically if an outer dimension is one. The bracket \eqref{eq:bracket} is proved in Section~\ref{sec:cert30}.
 \end{proof}
 
 \section{Two comparisons for the profile}\label{sec:analytic}
 
-We separate the change with the order from the change with the aspect ratio. The order comparison locates the unique crossing, and concavity controls all increments at lower orders.
+We separate the change with the order from the change with the aspect ratio. The order comparison also bounds the slope of the profile from above, and concavity controls all increments at lower orders.
 
 For $t>0$ write $C_t=\coth t$, $S_t=C_t^2-1$ and $q=p-1$. Put
 \[
@@ -173,7 +175,11 @@ with termwise derivatives in both variables on compact order intervals. In parti
 \end{equation}
 
 \begin{lemma}[Order comparison]\label{lem:order}
-For $p,t>0$, $\partial_p \mathcal G_p'(t)>0$. For each $z>0$, $\mathcal G_p(0)-\mathcal G_p(z)$ strictly decreases with $p$.
+For $p,t>0$,
+\[
+ \partial_p \mathcal G_p'(t)>0,\qquad \mathcal G_p'(t)<\tfrac12\tanh(t/2).
+\]
+For each $z>0$, $\mathcal G_p(0)-\mathcal G_p(z)$ strictly decreases with $p$.
 \end{lemma}
 \begin{proof}
 Set $T=\tanh(t/2)$ and $R=(p+1/2)T$. Since $C=(1+T^2)/(2T)$,
@@ -185,7 +191,11 @@ At a zero of $b-R$ the derivative would be positive, but $b-R\to-3/2$. Thus $b<R
  (A_p)'&=2AA_p-(2p+1)S,\\
  (A_p-\sqrt S)'&=2A(A_p-\sqrt S)+\sqrt S\big(2A+C-(2p+1)\sqrt S\big).
 \end{align*}
-By \eqref{eq:terminal}, $0<A_p<\sqrt S$. Now $(A_{pp})'=2AA_{pp}+2(A_p^2-S)$ gives $A_{pp}>0$. Consequently $\partial_p \mathcal G_p'(t)=-p b_{pp}>0$. Compare two orders by integrating on $[\epsilon,z]$ and use continuity at zero. The contribution on $[z/2,z]$ ensures strictness in the limit.
+By \eqref{eq:terminal}, $0<A_p<\sqrt S$. Hence $b_p=C-A_p>C-\sqrt S=T$, and with $b<R$ this gives
+\[
+ \mathcal G_p'=b-pb_p<(p+\tfrac12)T-pT=T/2 .
+\]
+Now $(A_{pp})'=2AA_{pp}+2(A_p^2-S)$ gives $A_{pp}>0$. Consequently $\partial_p \mathcal G_p'(t)=-p b_{pp}>0$. Compare two orders by integrating on $[\epsilon,z]$ and use continuity at zero. The contribution on $[z/2,z]$ ensures strictness in the limit.
 \end{proof}
 
 \begin{lemma}[Curvature of the logarithmic moment]\label{lem:curv}
@@ -246,123 +256,9 @@ Finally for $p>\pc$ differentiation of the beta endpoint in the order is justifi
 This proves the last assertion.
 \end{proof}
 
-\section{Excluding every earlier unequal obstruction}\label{sec:unequal}
-The remaining task is to compare the displaced increments in \eqref{eq:scalar} to the centered pair of length $L$. The next bounds are uniform in $37/10\le p\le21/5$. We use $G=\mathcal G_p$, $L=\logtwo$ and $H=L/2$.
-\begin{lemma}\label{lem:boxes}
-The following strict inequalities hold.
-\begin{align}
- G''(t)&<0 &&(t\ge H),\label{eq:box1}\\
- G''(t)&<-0.18 &&(L\le t\le L+H),\label{eq:box2}\\
- G''(t)&>-0.08,\qquad |G'(t)|<0.01 &&(0\le t\le H),\label{eq:box3}\\
- -0.066&<G'(L)<-0.02,\qquad G'(L+H)<-0.145 .\label{eq:box4}
-\end{align}
-At the left endpoint in \eqref{eq:bracket} one has $G(0)>G(L)$ and at the right endpoint $G(0)<G(L)$.
-\end{lemma}
-Section~\ref{sec:cert} gives the exact arithmetic proof.
-
-\begin{proof}[Proof of Theorem~\ref{thm:scalar}]
-By Lemmas~\ref{lem:order} and~\ref{lem:boxes} and continuity, \eqref{eq:zero} has exactly one solution and it lies in \eqref{eq:bracket}. The case $p\le\pc$ follows from strict concavity because increments strictly decrease with their base point. For $p>\pstar$ take $x=-L$, $s=r=L$ and use Lemma~\ref{lem:order}.
-
-Suppose $\pc<p\le\pstar$. By \eqref{eq:box1}--\eqref{eq:box4}, $G'(t)>G'(t+L)$ for $t\ge0$. Indeed $G'$ strictly decreases from $H$ onwards, and when $t<H$ the bounds give $G'(t)>-0.01$ and $G'(t+L)<-0.02$. Consequently $P(t)=G(t)-G(t+L)$ strictly increases on $[0,\infty)$. In particular $P(t)\ge P(0)\ge0$ there.
-
-First put $B(z)=2G(z)-G(z-L)-G(z+L)$. For $0\le z\le H$, evenness and \eqref{eq:box1}--\eqref{eq:box3} give $B''(z)>-0.16+0.18=0.02$. Thus $B'(z)>0$ on $(0,H]$. For $H\le z\le L$,
-\[
- B'(z)=2G'(z)+G'(L-z)-G'(L+z)>-0.132-0.01+0.145=0.003 .
-\]
-For $z\ge L$ one has $B(z)=P(z)-P(z-L)>0$. Thus $B(z)>0$ for all $z>0$ since $B(0)=2P(0)\ge0$.
-
-Now set
-\[
- h=|x+(s+r)/2|,\quad k=|s-r|/2,\quad w=(s+r)/2,\quad
- R_h(u)=G(h+u)+G(h-u).
-\]
-By evenness, the left side of \eqref{eq:scalar} equals $R_h(k)-R_h(w)$. For $u\ge L$ we have $R_h'(u)<0$. In fact, if $h\ge u$, compare $G'(h+u)$ and $G'(h-u)$ using strict decrease after $H$ when $h-u\ge H$, and the bounds at $L$ and on $[0,H]$ otherwise. If $h<u$, then $R_h'(u)=G'(h+u)+G'(u-h)<-0.02+0.01$. Here the upper bound $G'(u-h)<0.01$ for $u-h\ge H$ follows from the bound at $H$ and strict decrease beyond it.
-
-Since $w\ge k+L$,
-\[
- R_h(k)-R_h(w)\ge R_h(k)-R_h(k+L)=P(k+h)+P(k-h).
-\]
-For $k\ge h$ this is at least $2P(0)$. For $h>k$ put $z=h-k>0$. Strict increase of $P$ on the positive half-line gives the lower bound $P(z)+P(-z)=B(z)>0$. Equality requires $h=k=0$, $w=L$, and $P(0)=0$, as asserted.
-\end{proof}
-
-\section{Certificate for the interval estimates}\label{sec:cert}
-The proof converts each derivative estimate into a polynomial sign on a rectangle. The error from truncating the series is bounded before any sign is accepted.
-
-\begin{proof}[Proof of Lemma~\ref{lem:boxes}]
-We give the calculation and the error estimates to reproduce it. The accompanying script \Code{exact_ratio.py} uses integer and rational arithmetic for all sign decisions.
-
-\smallskip\noindent\emph{The two numerators.}
-Take $c=e^{-2t}$, $Z=M_p(c)$, $a=\partial_pZ$, $u=\partial_c Z$, $v=\partial_pu$, $w=\partial_c(cu)$, and $X=\partial_p w$. Differentiating \eqref{eq:profile} gives
-\begin{align*}
- G'&=F/Z^2,& F&=-Z^2-2c[(u-pv)Z+pua],\\
- G''/(4c)&=Q/Z^3,& Q&=(w-pX)Z^2+(pwa-c(u^2-2puv))Z-2pcu^2a .
-\end{align*}
-Here $Z>0$ by \eqref{eq:semi}. At $c=1$ the formulas are the continuous one-sided limits and agree with the even continuation in the interval of orders in the lemma.
-
-\smallskip\noindent\emph{Truncation.}
-For $Z=\sum_{n\ge0}a_nc^n$,
-\[
- a_0=1,\qquad a_{n+1}=r_n a_n,\qquad
- r_n=\frac{(n-p)(n+1-p)}{(n+1)(n+2)}.
-\]
-For $n\ge12$ and $37/10\le p\le21/5$, $0<r_n\le(n/(n+1))^8$ and $|\partial_p r_n|\le2/n$. For the first bound, the two numerator factors divided by $n$ are at most $(1+1/n)^{-p}$ and $(1+1/n)^{-(p-1)}$ by the tangent inequalities for these convex powers. The denominator contributes at least two more powers. Since $(12/13)^8>1/5$, we obtain
-\[
- E_n=|a_n|+|\partial_p a_n|/10,\qquad
- E_{n+1}\le\big(n/(n+1)\big)^7 E_n .
-\]
-For $N\ge12$ and $j=0,1,2$, integral comparison yields
-\begin{equation}\label{eq:tail}
- \sum_{n>N}n^j E_n\le E_N\frac{N^{j+1}}{6-j}.
-\end{equation}
-The same estimate holds with $a_n$ replaced throughout by $a_nc^n$ at a fixed ratio. For the polynomial calculation truncate at $N=12$. Use \eqref{eq:tail} with $j=0$ for $Z,a$, $j=1$ for $u,v$ and $j=2$ for $w,X$, multiplying the bounds for parameter derivatives by ten. The powers of $c$ left in $u,w$ are $c^{n-1}$, bounded by one. For a polynomial in $p-4,c$, bound its absolute value by the sum of the absolute coefficients weighted by $(3/10)^i$ for exponent $i$ of $p-4$. This also bounds $E_N$ from its two constituent polynomials. In a product of approximants of sizes $A,B$ with errors $\alpha,\beta$, the error is at most $A\beta+\alpha B+\alpha\beta$.
-
-\smallskip\noindent\emph{Polynomial signs.}
-For each row of Table~\ref{tab:signs}, substitute the truncated series into the numerator. On the interval $[\ell/d,h/d]$ substitute
-\[
- p-4=\frac{-3+2z}{10(1+z)},\qquad
- c=\frac{\ell+hy}{d(1+y)}\qquad(z,y\ge0).
-\]
-If the degrees are $m,n$, multiply by $10^md^n(1+z)^m(1+y)^n$. For the coefficient at $z^iy^j$ divide by $10^md^n\binom mi\binom nj$, removing also the common scale used to clear the series denominators. This gives the Bernstein coefficients. Their minimum bounds the polynomial from below since the normalized weights are nonnegative and sum to one. The bound extends to closed endpoints by continuity.
-
-\begin{table}[ht]
-\caption{Lower bounds for truncated numerators and upper bounds for their errors. The entries are rounded outwards. Each lower bound exceeds its error.}\label{tab:signs}
-\centering\small
-\begin{tabular}{@{}llrr@{}}
-\toprule
-Numerator & Range of $c$ & Lower bound & Error at most\\
-\midrule
-$-Q$ & $[0,1/2]$ & $1.79$ & $0.029$\\
-$-400cQ-18Z^3$ & $[1/8,1/4]$ & $66.5$ & $11.47$\\
-$400cQ+8Z^3$ & $[1/2,1]$ & $143.6$ & $11.47$\\
-$100F+Z^2$ & $[1/2,1]$ & $4.68$ & $0.017$\\
-$Z^2-100F$ & $[1/2,1]$ & $15.0$ & $0.017$\\
-$1000F+66Z^2$ & $\{1/4\}$ & $4.15$ & $0.169$\\
-$-100F-2Z^2$ & $\{1/4\}$ & $5.31$ & $0.017$\\
-$-1000F-145Z^2$ & $\{1/8\}$ & $13.2$ & $0.169$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-For clarity, the integer polynomial for $Z$ is scaled by $N!(N+1)!$. At each degree $j$ its coefficient is obtained by multiplying $\prod_{i=0}^{j-1}(i-p)(i+1-p)$ by $N!(N+1)!/(j!(j+1)!)$. First-derivative numerators in the table use the square of the scale and second-derivative numerators use its cube.
-
-\smallskip\noindent\emph{The endpoint signs.}
-At $c=1,1/4$ use $N=256$ in the recurrence and its order derivative, rounding each product outwards to multiples of $10^{-50}$ and adding the tails in \eqref{eq:tail}. The gap is
-\[
- \log\frac{2M_p(1)}{M_p(1/4)}
-  -p\left(\frac{\partial_p M_p(1)}{M_p(1)}
-            -\frac{\partial_p M_p(1/4)}{M_p(1/4)}\right).
-\]
-Reduce the argument of the logarithm by powers of two and round it outwards in units of $10^{-40}$. For $1\le x\le2$, set $y=(x-1)/(x+1)$ and use
-\[
- 0\le\log x-2\sum_{k=0}^{47}\frac{y^{2k+1}}{2k+1}
- \le \frac{2y^{97}}{97(1-y^2)}.
-\]
-At the left endpoint of \eqref{eq:bracket} the gap is in $(2.39,2.40)\cdot10^{-15}$ and at the right endpoint it is in $(-1.67,-1.66)\cdot10^{-14}$. These opposite signs complete the certificate.
-\end{proof}
-
 \section{The balanced family and a variance comparison}\label{sec:var}
 
-For the remainder of the paper the dimensions are $(d,m,d,m)$. Write $\Delta_{p,d,m}$ for the defect in \eqref{eq:defect}, and use a subscript $d$ on $G$ to denote a balanced limiting gap. For $0<c\le1$, define
+In this section and the next the dimensions are $(d,m,d,m)$. Write $\Delta_{p,d,m}$ for the defect in \eqref{eq:defect}, and use a subscript $d$ on $G$ to denote a balanced limiting gap. For $0<c\le1$, define
 \begin{align}
  \phi_p(c)&=(1-p\partial_p)\log M_p(c),\qquad
  g_p(c)=\phi_p(c)+\tfrac12\log c,\label{eq:g}\\
@@ -453,6 +349,47 @@ For $0<p\le\pc$, Proposition~\ref{prop:concave} gives $J>0$ on $(0,\infty)$. Let
 The gap starts at zero at $t=0$ and tends to infinity as $t\to\infty$, since $M_p(c)\to1$ and $\partial_p M_p(c)\to0$ as $c\downarrow0$. Thus the positive gap zero in $t$ when $p>\pc$ lies on the increasing part. At such a zero the partial derivative in $d$ is strictly positive, while the partial derivative in $p$ is strictly negative by \eqref{eq:var}. The integrals are real analytic in these parameters for $p>0$ and $d>1$, by local complex continuation under the integral, using the beta integral at $c=1$. The implicit function theorem gives $P'(d)>0$ and real analyticity. Finally $P(d)>\pc$, whereas every $p>\pc$ gives a negative gap sufficiently near $d=1$. Hence $P(1+)=\pc$.
 \end{proof}
 
+\section{The first obstruction for every lower bound}\label{sec:floor}
+We now compare arbitrary offsets and unequal increments, using the shape of the profile. In this section $G=\mathcal G_p$ and $J=-G'$ on $(0,\infty)$.
+
+\begin{lemma}[Shape of the profile]\label{lem:shape}
+For all $p,t>0$,
+\begin{equation}\label{eq:slopes}
+ -1<\mathcal G_p'(t)<\tfrac12\tanh(t/2).
+\end{equation}
+If $p>\pc$, there is a point $a_p>0$ such that $\mathcal G_p$ strictly increases on $[0,a_p]$ and is strictly decreasing and strictly concave on $[a_p,\infty)$.
+\end{lemma}
+\begin{proof}
+The upper bound is in Lemma~\ref{lem:order}. By \eqref{eq:inf}, $G'(t)\to-1$ as $t\to\infty$. If $p\le\pc$, strict concavity from Proposition~\ref{prop:concave} then gives $G'>-1$.
+
+Let $p>\pc$. The proof of Theorem~\ref{thm:shape} shows that $J$ has one positive zero $a_p$, is negative before it and positive after it. It also shows that $a_p<t_0$, where $t_0$ is the point with $K(t_0)=2$. We claim that $J'>0$ on $[a_p,\infty)$. Recall that $J'=2AJ+K-2$, where $A=p\coth t-b$. By \eqref{eq:A} and \eqref{eq:ric}, $A'=-p(\coth^2t-1)-K<0$, and $A(t)\to1$. On $[a_p,t_0)$ we have $J\ge0$ and $K>2$, so $J'>0$. For $t\ge t_0$ the representation \eqref{eq:terminal} gives
+\[
+ J(t)=\int_t^\infty(2-K(v))\exp\Big(-2\int_t^vA(u)\dd u\Big)\dd v
+      >(2-K(t))\int_t^\infty e^{-2A(t)(v-t)}\dd v=\frac{2-K(t)}{2A(t)},
+\]
+because $K$ strictly decreases and $A(u)\le A(t)$ for $u\ge t$. Hence $J'(t)>0$. This proves the claim and the stated monotonicity. Finally $J$ increases to its limit $1$ on $[a_p,\infty)$ and is nonpositive on $(0,a_p]$, so $J<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scalar}]
+If $p\le\pc$, strict concavity gives \eqref{eq:scalar} with strict inequality, and $\pc<P(\ell)$. If $p>P(\ell)$, the choice $s=r=L_\ell$, $x=-L_\ell$ makes the left side equal to $2\{G(0)-G(L_\ell)\}=G_\ell(p)<0$.
+
+Let $\pc<p\le P(\ell)$ and order the increments as $s\le r$. Theorem~\ref{thm:shape} gives $G(0)\ge G(L_\ell)$, with equality only for $p=P(\ell)$. Since $G$ strictly increases up to $a_p$, this forces $L_\ell>a_p$. Consequently $s>a_p$ and $G(0)\ge G(s)$, with equality only if $p=P(\ell)$ and $s=L_\ell$. We use two facts about this fixed $s$.
+\begin{enumerate}
+\item The function $Q_s(u)=G(u)-G(u+s)$ strictly increases on $[0,\infty)$. Indeed $Q_s'(u)=J(u+s)-J(u)$ is positive for $u>0$, by the sign of $J$ if $u<a_p$ and by its increase if $u\ge a_p$.
+\item The tangent line of $G$ at $s$ lies strictly above $G$ on $[0,\infty)\setminus\{s\}$. On $[a_p,\infty)$ this is strict concavity. For $u<a_p$ use $G(u)\le G(a_p)$ and the negative slope of the tangent line. Moreover $G(z)\ge G(s)$ for $0\le z\le s$, since on this interval the minimum of $G$ is attained at an end.
+\end{enumerate}
+
+The reflection $x\mapsto-x-s-r$ preserves the left side of \eqref{eq:scalar}, so we may assume $x\ge-(s+r)/2$. Write $z=x+s$. If $z\le0$, then $x+r\ge-z\ge0$, and by evenness the left side equals
+\[
+ Q_s(-z)+Q_s(x+r)\ge2Q_s(0)=2\{G(0)-G(s)\}\ge0.
+\]
+Equality requires $z=x+r=0$ and $G(0)=G(s)$, which is the stated equality case. If $z>0$, then $x+r\ge z$, and the left side equals
+\[
+ G(z)-G(z-s)+Q_s(x+r)\ \ge\ 2G(z)-G(z-s)-G(z+s).
+\]
+For $0<z\le s$ apply the tangent bound at the points $s-z$ and $s+z$ and add. This gives $G(s-z)+G(s+z)<2G(s)\le2G(z)$, so the right side is strictly positive. For $z>s$ the right side is $Q_s(z)-Q_s(z-s)>0$.
+\end{proof}
+
 \section{Three terms for the transition order}\label{sec:growth}
 
 Let $\mathcal D=d^{2/3}$ and $\kappa=e\pi^{-1/3}$. We prove the more precise expansion
@@ -509,10 +446,11 @@ The leading term first traps $P(d)/\mathcal D$ between $\kappa/2$ and $2\kappa$.
           \frac3{2\kappa^2}-\frac{\kappa^4}{8}\right].
 \]
 The derivative in $k$ of the explicit part of \eqref{eq:scaled} is bounded away from zero on the stated interval for large $\mathcal D$. At the trial value and at the actual zero that explicit part is $O(\mathcal D^{-3})$. The mean value theorem therefore bounds the error in $k$ by $O(\mathcal D^{-3})$. Simplifying $\gamma$ and multiplying by $\mathcal D$ proves \eqref{eq:three}.
+By Theorem~\ref{thm:all}, \eqref{eq:three} with $d=\ell$ also describes the first persistent violation among all dimensions with $a,d\ge\ell$.
 
-\section{A rational certificate for the two-dimensional cut}\label{sec:cert30}
+\section{A rational certificate for the threshold}\label{sec:cert30}
 
-The polynomial certificate above already proves the existence of a threshold in \eqref{eq:bracket}. A second method using the beta integral at the square cut gives a narrower interval. In this section only, $L$ and $R$ denote its endpoints. Put
+This section proves \eqref{eq:bracket}, in a narrower form. In this section only, $L$ and $R$ denote the endpoints of the interval. Put
 \[
  L=4.188812110056125841991849652147,\qquad R=L+10^{-30}.
 \]
@@ -726,8 +664,329 @@ itself for a finite sample, the absence of later zeros above $B$,
 or a threshold for arbitrary quantum states.
 
 
+\section{The sign of the finite-dimensional defect}\label{sec:strong}
+For each ordered quadruple of positive integers $(a,b,d,e)$, choose one
+complex Haar vector of the indicated dimensions. All these choices can
+live on any common probability space. Dependence across dimensions is
+allowed. Fix an integer $\ell\ge2$. For $b\ge1$ define
+\[
+ \theta_b=\inf\{p>0:\ \Delta_p(a,b,d,e)<0
+               \text{ for some integers }a,d\ge\ell,\ e\ge1\},
+ \qquad \inf\varnothing=\infty .
+\]
+Define $\bar\theta_b$ using $\E\Delta_p$ in place of $\Delta_p$.
+The expectation is taken after forming the four entropies.
+
+\begin{theorem}\label{thm:sign}
+Almost surely the following assertions hold.
+\begin{enumerate}
+\item For each $0<P<P(\ell)$, all sufficiently large $D=abde$ with
+$a,d\ge\ell$ satisfy $\Delta_p>0$ simultaneously for $0<p\le P$.
+\item Along any sequence with $D\to\infty$, $a,d\ge\ell$,
+$p\to P(\ell)$ and $\Delta_p\le0$, one eventually has $a=d=\ell$,
+and $e/b\to1$.
+\item As $b\to\infty$, $\theta_b\to P(\ell)$. For all sufficiently large $b$
+the infimum is a zero of a gap with $a=d=\ell$. Every gap vanishing at
+that first crossing has strictly negative order derivative there.
+\end{enumerate}
+The same assertions hold deterministically for the expected gaps and
+$\bar\theta_b$.
+\end{theorem}
+
+The obstruction to deducing this result from Theorem~\ref{thm:all} is
+that both the deterministic gap and its fluctuation can tend to zero.
+We give separate estimates for a very small aspect ratio and for orders
+tending to zero.
+
+\subsection{Uniform control of the spectra}
+On a cut with smaller and larger dimensions $m\le n$, write
+$W=XX^*/n$, $c=m/n$, and let $\mu$ be the empirical measure of the
+eigenvalues of $W$. One can use the same Gaussian tensor for all cuts
+of a given state by adjoining its independent radial length. Put
+\[
+ f_\mu(u)=\log\int y^u\,d\mu(y),\qquad
+ D_\mu(p)=p f_\mu'(p)-f_\mu(p)=\int_0^p u f_\mu''(u)\,du .
+\]
+All the matrices have full smaller-side rank almost surely. Here
+$f_\mu''(u)$ is the variance of $\log y$ after tilting by $y^u$.
+Multiplying all eigenvalues by the same scalar leaves the deficit
+$D_\mu$ unchanged. The entropy is $\log m-D_\mu(p)$.
+
+We record simultaneous estimates on the four cuts of every tuple. There
+are at most $D^3$ tuples of total dimension $D$, so exponentially small
+failure probabilities in $\sqrt D$ are summable. For a fixed unit
+vector the quadratic form of $W$ is a mean of $n$ independent
+mean-one exponentials. Chernoff's bound and the $1/4$-net of
+Lemma~\ref{lem:cut} give, with absolute constants,
+\begin{equation}\label{eq:covnet}
+ \Prb\{\|W-I\|>v\}
+ \le 2\exp(Cm-c_1 n\min(v^2,v)),\quad v>0 .
+\end{equation}
+Here $\|\cdot\|$ is the operator norm. In particular the spectra are
+eventually in a fixed compact interval. Whenever $m/n\to0$,
+$\|W-I\|\to0$ almost surely along every such sequence. In fact for
+$m/n$ sufficiently small and $n$ large we can take
+\begin{equation}\label{eq:smnet}
+ v=K\sqrt{(m+\log n)/n}
+\end{equation}
+with failure probability at most $n^{-20}$, for an absolute $K$.
+This bound too is summable over the tuples since $D\le n^2$.
+
+If $m/n$ stays bounded below, the empirical measures converge almost
+surely along every sequence for which $c\to c_0$, to the
+Marchenko--Pastur law $\mu_{c_0}$. Here is the uniformity argument.
+Changing one row of $X$ changes the Gram matrix by a matrix of rank at
+most two. By the min--max principle the empirical distribution function
+at a fixed point changes by at most $2/m$. Revealing the $m$ rows one
+by one, each conditional expectation increment has conditional mean zero
+and conditional range of length at most $2/m$. Its conditional log
+moment generating function is bounded by $z^2/(2m^2)$ at real $z$,
+since the second derivative is a tilted variance at most $1/m^2$.
+Multiplication and minimization in $z$ give a two-sided tail
+$2\exp(-m\epsilon^2/2)$ around the mean. Apply summability for rational
+test points, rational tolerances and each rational lower bound on $c$.
+The means converge by the single-cut law in Lemma~\ref{lem:cut}
+and bounded convergence in probability. This also proves the claimed
+pathwise assertion for sequences chosen after observing the vectors.
+Write $\mu_0=\delta_1$ for the remaining case.
+
+Consequently on compact positive order intervals the deficit and its
+first order derivative converge along every such sequence to their
+counterparts for $\mu_{c_0}$. Indeed the functions $y^u(\log y)^j$
+for $0\le j\le2$ are jointly continuous at zero with value zero there,
+and the limiting denominator is positive. These convergences hold for
+expectations as well. On $\{\|W\|\le C_0,\ \Tr W/m\ge1/2\}$ the
+quantities are bounded uniformly by compactness of the set of measures
+on $[0,C_0]$ with mean at least $1/2$. Its complement has exponentially
+small probability in $n$ by \eqref{eq:covnet} and the scalar gamma
+tail for the trace, for $C_0$ large enough. After rescaling the
+eigenvalues to mean one, they lie in $[0,m]$ and their maximum is
+at least one. Thus the denominator is at least $1/m$ and the quantities
+on the exceptional set grow at most polynomially in $m$.
+
+We also need logarithmic moments near zero order when $m/n\le1/3$.
+For $U$ sufficiently large the chance that the largest singular value
+of $X^*/\sqrt n$ exceeds $\sqrt U$ is at most $\exp(-c_2 n U)$.
+When this does not happen, a least singular value below $1/\sqrt U$
+gives a vector on a $1/U$-net with image norm at most $2/\sqrt U$.
+The probability is at most
+\[
+ (1+2U)^{2m}(4\exp(1)/U)^n\le U^{-n/4}
+\]
+for $U$ large, by the lower gamma tail. This proves eventual uniform
+spectral separation from zero in this range, and uniform bounds on all
+fixed moments of the log condition number. In particular
+$D_\mu(p)/p^2$ is bounded by half the squared log condition number
+and is uniformly integrable there.
+
+\subsection{A relative estimate for a thin cut}\label{sec:thincut}
+Purity permits interchanging $B,O$ in the four-term gap. Write
+$b_0=\min(b,e)$, $n=\max(b,e)$ and $m=adb_0$. First suppose
+$m/n\to0$. Use $W$ on the $m$-dimensional side and put $Z=W-I$.
+Let $E_A,E_C$ be the operations of taking the normalized partial
+trace over the indicated factor and inserting its identity back.
+They are commuting orthogonal projections in normalized Hilbert--Schmidt
+norm $\|Y\|_2^2=\Tr(Y^*Y)/m$. Put $\Pi=(I-E_A)(I-E_C)$.
+
+For each fixed $P<\infty$, uniformly for $0<p\le P$ and $\|Z\|\le1/2$,
+\begin{equation}\label{eq:thin}
+ \frac{2\Delta_p}{p^2}=\|\Pi Z\|_2^2+O_P(\|Z\|^3).
+\end{equation}
+The subscript $P$ in this bound indicates a deterministic constant.
+Indeed $f_\mu''(u)$ differs from the untilted variance of the eigenvalues
+of $Z$ by $O_P(\|Z\|^3)$ for $0\le u\le P$. The logarithms equal the
+eigenvalue shifts up to $O(\|Z\|^2)$ and the normalized weights differ
+from uniform by relative $O_P(\|Z\|)$. The other cuts use the same
+calculation on $E_A Z,E_C Z,E_AE_C Z$, whose operator norms are no
+larger. The rank logarithms cancel, as do the squared means. The four
+squared norms combine to $\|\Pi Z\|_2^2$.
+
+We show that the cubic error is smaller than the quadratic term,
+including when $m$ stays bounded. For $m\ge\log n$, partition each of
+$A,C$ into two parts of as nearly equal size as possible. Take row
+sets $I,J$ using the first part of both factors and the second part
+of both factors respectively, with all $b_0$ indices. Each has size
+at least $m/9$. The block $W_{IJ}$ is untouched by $\Pi$ because the
+two outer indices both differ. Conditional on $X_I$, its columns
+are independent complex Gaussians with covariance $W_{II}/n$.
+When $W_{II}\ge I_{|I|}/2$, their squared norm sum dominates in law
+a sum of $|I||J|$ independent exponentials of mean $1/(2n)$.
+The probability of falling below $|I||J|/(4n)$ on this event is
+at most $\exp(-c_3m^2)$, summable over the tuples in this range.
+By \eqref{eq:smnet} the matrix lower bound holds eventually, giving
+$\|\Pi Z\|_2^2\ge m/(324n)$, whereas $\|Z\|^3=O((m/n)^{3/2})$.
+
+For $m<\log n$, failure of strict positivity for any $0<p\le P$
+on the event in \eqref{eq:smnet} would imply
+\begin{equation}\label{eq:smallball}
+ n\Tr((\Pi Z)^2)\le C_P\,(\log n)^{5/2}/\sqrt n=:\eta_n .
+\end{equation}
+Fix one middle index and two values of each outer index. Label the
+four rows $11,12,21,22$ and write $q_i=W_{ii}$. The two entries
+$W_{11,22},W_{12,21}$ survive projection. So does the unit diagonal
+contrast with signs $(1,-1,-1,1)/2$. Thus \eqref{eq:smallball}
+forces both entries and the contrast of the $q_i$ to have absolute
+value at most $\sqrt{\eta_n/n}$. On the net event all $q_i\ge1/2$.
+Condition on the four row lengths. Their directions are independent
+uniform complex unit vectors. In each disjoint pair the squared
+absolute inner product has distribution function $1-(1-t)^{n-1}$
+on $[0,1]$, by normalizing independent exponential coordinates.
+The two constraints hence cost probability at most $(4\eta_n)^2$.
+Independently of the directions, each $\sqrt n\,q_i$ has a density
+bounded by an absolute constant by the gamma density and Stirling's
+formula. Conditioning on three lengths shows the contrast constraint
+costs at most $C\sqrt{\eta_n}$. We used the net event only to require
+the four lower bounds on the lengths. The total bound
+$C\eta_n^{5/2}$ is summable in $n$ even after counting the at most
+$2(1+\log n)^3$ possible tuples per $n$. This proves strict positivity
+along all thin sequences almost surely, by taking countably many integer
+values of $P$.
+
+For the expectation, the real linear functional
+$\Tr(YZ)$ for Hermitian $Y$ has variance $\Tr(Y^2)/n$ by the
+independent Gaussian columns. Hence
+\[
+ \E\|\Pi Z\|_2^2
+ =\frac{(a^2-1)(d^2-1)b_0^2}{mn}\ge\frac{9m}{16n}.
+\]
+On the net event the error in \eqref{eq:thin} is
+$O_P(((m+\log n)/n)^{3/2})=o(m/n)$.
+On its complement Cauchy--Schwarz and the log condition number
+bounds for all four cuts give an $O(n^{-10})$ contribution to the
+scaled gap. The same holds for the squared norm by \eqref{eq:covnet}.
+This proves the expected sign uniformly down to order zero.
+
+\subsection{Orders tending to zero}
+Keep $m=adb_0$, $n=\max(b,e)$. With $x=\log(b/\sqrt D)$, $s=\log a$,
+$r=\log d$ and $G=\mathcal G_p$ put
+\[
+ h=|x+(s+r)/2|,\quad k=|s-r|/2,\quad w=(s+r)/2,\quad
+ R_h(u)=G(h+u)+G(h-u).
+\]
+By evenness the left side of \eqref{eq:scalar} equals $R_h(k)-R_h(w)$,
+and $h=\frac12\log(n/b_0)$. Also
+\[
+ t=h-w=\tfrac12\log(n/m),\qquad
+ r_0=w-k=\min(\log a,\log d)\ge L_\ell .
+\]
+The contribution to the gap from the logarithms of the smaller
+dimensions alone is $2\min(r_0,(-t)_+)$, by replacing $G(y)$
+with $-|y|$ in $R_h(k)-R_h(w)$.
+
+Suppose along a sequence $D\to\infty$, $p\to0$ and $t$ has an
+extended real limit. Every deficit tends to zero both pathwise and
+in expectation. Indeed $0\le D_\mu(p)\le D_\mu(u)$ for fixed $u>0$
+once $p\le u$. Take subsequences with convergent aspect ratios and
+then send $u$ to zero in the limiting laws. At aspect one the density
+is $O(y^{-1/2})$ near zero and has finite log moments.
+Thus if $\lim t<0$ the rank contribution gives a strict positive
+sign. If $t\to+\infty$, Section~\ref{sec:thincut} applies.
+
+It remains to treat $t\to t_0\in[0,\infty)$. The aspect ratio of
+the cut $m$ against $n$ tends to $c=\exp(-2t_0)>0$. The two
+subtracted deficits, from $AB$ and $BC$ after interchanging $B,O$
+if needed, have limiting aspects $\gamma_1,\gamma_2\le c/4$ along a
+subsequence. This follows from their two log coordinates
+$t+\log a,t+\log d$. The fourth deficit has positive sign and can
+be discarded. Define
+\[
+ V(c)=\operatorname{Var}_{\mu_c}(\log y)
+      =\left.\partial_u^2\log M_u(c)\right|_{u=0}.
+\]
+For the large-aspect cut, $\liminf 2D_\mu(p)/p^2\ge V(c)$.
+To see this, take $0\le u\le p$. The measures tilted by $y^u$
+converge weakly to $\mu_c$ since the limiting law has no atom at zero
+and $y^u\to1$ uniformly away from zero on bounded intervals. The
+variance is half the integral of $(\log y-\log z)^2$ against two
+copies of the tilted measure. Restricting with continuous cutoffs
+away from zero gives the lower bound for every such sequence of
+$u$, hence also after averaging with density $2u/p^2$.
+For the two subtracted deficits the limits are $V(\gamma_i)$ by the
+spectral separation proved above. These bounds also hold in expectation
+by Fatou's lemma for the positive term and uniform integrability for
+the negative ones.
+
+For clarity, let $H_j=\sum_{i=1}^j 1/i$, $H_0=0$. The
+hypergeometric series in \eqref{eq:profile} gives
+\begin{equation}\label{eq:varseries}
+ V(c)=\sum_{j\ge1}\frac{2(H_{j-1}+H_j)c^j}{j(j+1)}
+       -\left(\sum_{j\ge1}\frac{c^j}{j(j+1)}\right)^2 .
+\end{equation}
+Indeed the coefficient of $c^j$ in $M_u(c)$ starts at
+$-u/[j(j+1)]$, with its remaining product
+$\prod_{i=1}^{j-1}(1-u/i)\prod_{i=1}^{j}(1-u/i)$.
+The two series converge absolutely up to $c=1$. Passage from $c<1$
+to one in the log moments follows from the density bound
+$C y^{-1/2}$ uniform for $c\ge1/2$. Each coefficient of the first
+series is at most one, since $H_{j-1}+H_j\le j(j+1)/2$ by induction.
+Its first two coefficients are $1,5/6$, and the sum inside the square
+is at most $c$. Consequently
+\[
+ V(c)\ge c-c^2/6\ge 5c/6,\qquad
+ V(\gamma_i)\le \gamma_i/(1-\gamma_i)\le c/3 .
+\]
+Even after dropping the fourth term, the lower limit of the gap
+scaled by $2/p^2$ is at least $c/6$. This completes the zero-order
+argument.
+
+\subsection{Localization of the first crossing}
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+We work on the simultaneous probability-one event above. The same
+reasoning applies to expectations. Consider any sequence of
+nonpositive gaps with $D\to\infty$, $a,d\ge\ell$ and orders converging
+to a value $p_0\in[0,P(\ell)]$. Pass to subsequences so that $t,w,r_0$
+have extended real limits. The preceding estimates exclude $p_0=0$ and
+$t\to+\infty$. For $p_0>0$ the difference between the gap and
+$R_h(k)-R_h(w)$ computed at order $p_0$ tends to zero. Indeed the
+constant rank terms are identical and the deficits converge on
+every subsequence with limiting aspect ratios. From now on
+$G=\mathcal G_{p_0}$.
+
+If $t\to-\infty$ and $r_0\to\infty$, the rank contribution diverges
+while the deficits stay bounded. If $t\to-\infty$ and $r_0$ stays
+bounded, all four log arguments have diverging absolute values and
+the deficits vanish. The rank contribution is then at least $2L_\ell$.
+Thus $t$ has a finite limit $t_0$.
+
+Suppose $w\to\infty$. Set $\Phi(y)=y+G(y)$. By Lemma~\ref{lem:shape}
+and evenness $|G'|<1$, so $\Phi$ is strictly increasing, and it has
+limit zero at positive infinity. Since $h+k$ and $h+w$ both diverge and
+$h-k=t+r_0$, the gap is
+\[
+ \Phi(t+r_0)-\Phi(t)+o(1).
+\]
+Its lower limit is at least $\Phi(t_0+L_\ell)-\Phi(t_0)>0$, a contradiction.
+
+Bounded $w$ leaves only finitely many possibilities for $a,d$.
+Theorem~\ref{thm:scalar} now forces $p_0=P(\ell)$, $a=d=\ell$ along
+any constant subsequence of outer dimensions and $\lim h=0$.
+This proves the first two assertions by contradiction and compactness.
+
+For each fixed $p>P(\ell)$, the choice $a=d=\ell,\ e=b$ has negative
+gap eventually. Taking a countable sequence of such orders tending
+to $P(\ell)$ proves $\theta_b\to P(\ell)$. To see attainment, note that for
+$a=d=\ell$ the limiting gap at a finite value of $h$ is
+$2\mathcal G_p(h)-\mathcal G_p(h+L_\ell)-\mathcal G_p(h-L_\ell)$. At
+$(p,h)=(P(\ell),0)$ it equals $G_\ell(p)$, whose order derivative is
+strictly negative by \eqref{eq:var} and Lemma~\ref{lem:variance}.
+Continuity gives a strict negative upper bound on the order derivative
+in a closed neighborhood. For $a=d=\ell$ the same sign holds there for
+the actual derivatives for all sufficiently large $b$, by the uniform
+spectral convergence.
+
+By the first two assertions there exists $\epsilon>0$ such that,
+for all large $b$, any nonpositive gap at an order at most
+$P(\ell)+\epsilon$ must have $a=d=\ell$ and lie in that neighborhood.
+Otherwise we could take $\epsilon\downarrow0$ along counterexamples.
+For fixed $b$, bounded $h$ now leaves only finitely many $e$.
+Since $\theta_b$ is eventually positive and strictly below $P(\ell)+\epsilon$,
+continuity in $p$ for these finitely many gaps yields a zero at
+$\theta_b$. Every such zero has the derivative sign just proved. No
+uniqueness across different values of $e$ is asserted.
+\end{proof}
+
 \section{Interpretation and limits}\label{sec:limits}
-Choosing a real increment $s=r$ arbitrarily close to zero would detect the local curvature change. With integer dimensions, the smallest nonzero increment is $\logtwo$. Equations \eqref{eq:box1}--\eqref{eq:box4} quantify exactly the comparison needed to treat this gap. The proof permits arbitrary imbalance in the other two dimensions. For example, when one remains bounded, Lemma~\ref{lem:cut} still applies.
+A real increment $s=r$ close to zero detects the loss of concavity at $\pc$. Integer dimensions force increments of at least $\log2$, and by the proof of Theorem~\ref{thm:scalar} a violation needs an increment so small that the profile has not yet fallen back to its value at zero. The proof permits arbitrary imbalance in the other two dimensions. For example, when one remains bounded, Lemma~\ref{lem:cut} still applies.
 
 At the critical order the balanced limiting defect vanishes. Establishing the probability of a negative defect at that order would require fluctuation estimates for four overlapping marginals. The estimates here do not determine that probability or give a threshold for an individual finite state.
 
@@ -735,13 +994,12 @@ At the critical order the balanced limiting defect vanishes. Establishing the pr
 \begin{enumerate}
 \item \emph{Fluctuations at the threshold.} What is the limiting sign probability for the two-qubit obstruction at $\pstar$? A union bound transfers the leading terms in \eqref{eq:onecut}, but does not retain correlations of the four errors.
 \item \emph{The transition window.} On what scale should $p-\pstar$ vary with $b=e$ to obtain a nonconstant limiting probability? Lemma~\ref{lem:order} controls the slope of the deterministic gap, while Lemma~\ref{lem:cut} gives no fluctuation rate.
-\item \emph{Larger outer factors.} If $a,d\ge m$ for a given integer $m>2$, is the first obstruction again balanced with $a=d=m$? The comparisons in Lemma~\ref{lem:boxes} cover the order range appropriate to two qubits.
 \item \emph{Other inequalities.} At which order can a fixed negative monogamy defect persist? Monogamy involves seven cuts, so the reduction to one pair of increments no longer follows from \eqref{eq:scalar}.
 \item \emph{Charge constraints.} How does the boundary move in a Haar ensemble of fixed total charge? Its reduced state has several charge blocks. Their weights enter the normalized power and invalidate the single aspect ratio in \eqref{eq:onecut}.
 \end{enumerate}
 
 \section*{Code and data availability}
-The program \Code{exact_ratio.py} certifies the polynomial signs and the first bracket. The program \Code{certify.py} verifies the narrower bracket and the five tabulated defects. Both use the Python standard library. Two further scripts, \Code{check_ratio.py} and \Code{check.py}, compare quadrature with special function evaluations. These additional checks are numerical and play no role in the proofs. The accompanying data include the results and instructions to reproduce them.
+The program \Code{certify.py} verifies the bracket for $\pstar$ and the five tabulated defects in rational arithmetic with the Python standard library. The scripts \Code{check.py}, \Code{check_ratio.py}, \Code{check_floors.py} and \Code{check_sign.py} test the profile inequalities and the finite-dimensional estimates numerically. These numerical tests play no role in the proofs. All programs, their output and instructions to run them are available at \href{https://github.com/yspennstate/refined-renyi-haar-strong-subadditivity}{the accompanying repository}.
 
 \section*{Acknowledgments}
 The question of entropy inequalities for typical states is due to Grimaldi and Headrick \cite{GH}. The method of normalizing powers follows the refined entropy in Dong \cite{Dong}. The single-cut input uses Marchenko and Pastur \cite{MP} and Nechita \cite{Nechita}. The earlier analysis of the balanced example \cite{Earlier} suggested testing the exact order of the first violation. Research notes and checks were shared through Math Brain and the Brain framework \cite{Brain,Framework}.
@@ -753,7 +1011,7 @@ The research program was supported by the European Research Council (ERC) under 
 The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This work is part of a broader research project on the use of AI in mathematical research. The author directed the project and decides on its dissemination. Anthropic Claude contributed to the earlier analysis of the example in \cite{Earlier}. OpenAI Codex developed the proof for arbitrary dimensions, the comparison of tilted variances, the asymptotic expansion and the almost sure limit. Codex also drafted the text, implemented the two rational calculations and checked the arguments in separate sessions connected through the shared research memory. Additional checks used direct integration and an independent series computation at the two cut ratios. These internal checks do not constitute external peer review. The author is responsible for the manuscript.
+This work is part of a broader research project on the use of AI in mathematical research. The author directed the project and decides on its dissemination. Anthropic Claude contributed to the earlier analysis of the example in \cite{Earlier}. OpenAI Codex developed the proof for arbitrary dimensions, the comparison of tilted variances, the asymptotic expansion, the almost sure limit for the balanced family, the argument for every lower bound on the outer dimensions and the sign theorem for individual states. Codex also drafted the text and implemented the rational calculations. Anthropic Claude checked the last two arguments, extended the sign theorem to every lower bound, proved the upper slope bound that removes the earlier interval estimates, and edited the text. Additional checks used direct integration, an independent series computation and separate sessions connected through a shared research memory. These internal checks do not constitute external peer review. The author is responsible for the manuscript.
 
 \begin{thebibliography}{99}
 \bibitem{Dong} X. Dong, The gravity dual of R\'enyi entropy, \emph{Nature Communications} \textbf{7} (2016), 12472. \href{https://arxiv.org/abs/1601.06788}{arXiv:1601.06788}.
@@ -778,21 +1036,22 @@ Symbol & Meaning & First use & Page\\
 $\rho_{[p]},\st_p$ & Normalized power and its entropy & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \hyperref[sec:statement]{p.~\pageref*{sec:statement}}\\
 $a,b,d,e,D$ & Four dimensions and their product & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \hyperref[sec:statement]{p.~\pageref*{sec:statement}}\\
 $\Delta_p$ & Strong-subadditivity defect & \hyperref[eq:defect]{(\ref*{eq:defect})} & \hyperref[eq:defect]{p.~\pageref*{eq:defect}}\\
-$\pstar$ & Threshold for integer dimensions & \hyperref[thm:all]{Thm.~\ref*{thm:all}} & \hyperref[thm:all]{p.~\pageref*{thm:all}}\\
+$\pstar=P(2)$ & Threshold over all integer dimensions & \hyperref[thm:all]{Thm.~\ref*{thm:all}} & \hyperref[thm:all]{p.~\pageref*{thm:all}}\\
+$\ell,L_\ell$ & Lower bound on the outer dimensions and $\log\ell$ & \hyperref[thm:all]{Thm.~\ref*{thm:all}} & \hyperref[thm:all]{p.~\pageref*{thm:all}}\\
 $M_p,\mathcal G_p$ & Moment and even entropy profile & \hyperref[eq:profile]{(\ref*{eq:profile})} & \hyperref[eq:profile]{p.~\pageref*{eq:profile}}\\
-$L,H$ & $\log 2$ and half this increment & \hyperref[eq:zero]{(\ref*{eq:zero})} & \hyperref[eq:zero]{p.~\pageref*{eq:zero}}\\
 $x,s,r$ & Offset and log-dimension increments & \hyperref[eq:scalar]{(\ref*{eq:scalar})} & \hyperref[eq:scalar]{p.~\pageref*{eq:scalar}}\\
 $\pc$ & Threshold for concavity & \hyperref[thm:scalar]{Thm.~\ref*{thm:scalar}} & \hyperref[thm:scalar]{p.~\pageref*{thm:scalar}}\\
 $m,n,c$ & Ordered side dimensions and $m/n$ & \hyperref[lem:cut]{Lem.~\ref*{lem:cut}} & \hyperref[lem:cut]{p.~\pageref*{lem:cut}}\\
 $V,b_0,A_0$ & Rescaled moment, its log derivative and the Riccati coefficient & \hyperref[sec:analytic]{\S\ref*{sec:analytic}} & \hyperref[sec:analytic]{p.~\pageref*{sec:analytic}}\\
 $K$ & Curvature of $\log V$ & \hyperref[lem:curv]{Lem.~\ref*{lem:curv}} & \hyperref[lem:curv]{p.~\pageref*{lem:curv}}\\
-$Z,F,Q$ & Moment and derivative numerators & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[sec:cert]{p.~\pageref*{sec:cert}}\\
 $G_d(p),P(d)$ & Balanced limiting defect and its zero & \hyperref[thm:shape]{Thm.~\ref*{thm:shape}} & \hyperref[thm:shape]{p.~\pageref*{thm:shape}}\\
 $\phi_p,g_p$ & Moment correction and shifted correction & \hyperref[eq:g]{(\ref*{eq:g})} & \hyperref[eq:g]{p.~\pageref*{eq:g}}\\
 $a,Y,Z_a,V_a$ & Edge ratio, rescaled variable, tilted logarithm and variance & \hyperref[eq:scale]{(\ref*{eq:scale})} & \hyperref[eq:scale]{p.~\pageref*{eq:scale}}\\
 $J$ & Negative derivative of the profile & \hyperref[eq:w]{(\ref*{eq:w})} & \hyperref[eq:w]{p.~\pageref*{eq:w}}\\
 $\mathcal D,\kappa$ & Scale and leading coefficient of the order & \hyperref[eq:three]{(\ref*{eq:three})} & \hyperref[eq:three]{p.~\pageref*{eq:three}}\\
 $\tau_m,\bar\tau_m$ & First violations in samples and in mean & \hyperref[sec:transfer]{\S\ref*{sec:transfer}} & \hyperref[sec:transfer]{p.~\pageref*{sec:transfer}}\\
+$\theta_b,\bar\theta_b$ & First violations with middle dimension $b$ & \hyperref[sec:strong]{\S\ref*{sec:strong}} & \hyperref[sec:strong]{p.~\pageref*{sec:strong}}\\
+$D_\mu,V(c)$ & Entropy deficit of a spectrum and limiting log variance & \hyperref[sec:strong]{\S\ref*{sec:strong}} & \hyperref[sec:strong]{p.~\pageref*{sec:strong}}\\
 \bottomrule
 \end{tabular}
 \end{center}
